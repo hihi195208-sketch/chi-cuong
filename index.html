@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Trang cá nhân — Đoàn Chí Cường (Màu Pastel Xanh Dương)</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    :root{
+      /* 🔥 CÁC BIẾN MÀU ĐÃ CHUYỂN SANG TÔNG XANH DƯƠNG 🔥 */
+      --pastel-blue: #e0f7fa;     /* Màu nền chính (Xanh nhạt) */
+      --accent-blue: #00bcd4;     /* Màu điểm nhấn (Xanh ngọc) */
+      --text-dark-blue: #006064;  /* Màu chữ đậm và border (Xanh đậm) */
+      
+      --card-bg: rgba(255,255,255,0.7);
+      --glass-blur: 10px;
+      --max-width: 800px;
+    }
+
+    *{box-sizing:border-box}
+
+    body{
+      margin:0;
+      min-height:100vh;
+      font-family:Inter,system-ui,Arial,sans-serif;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:20px;
+      /* Dùng màu xanh dương pastel mới */
+      background:var(--pastel-blue); 
+      position:relative;
+      overflow:hidden;
+    }
+
+    /* Ảnh nền được chèn bằng thẻ <img> */
+    .background-image-fixed {
+        position: absolute;
+        inset: 0;
+        z-index: 0; 
+        width: 100%;
+        height: 100vh;
+        object-fit: cover; 
+        
+        /* ĐỘ MỜ 4px */
+        filter: blur(4px) brightness(0.95);
+        transform: scale(1.05);
+    }
+    
+    /* Card giới thiệu (Profile Card) */
+    .card{
+      position:relative;
+      z-index:1; 
+      max-width:var(--max-width);
+      width:100%;
+      background:linear-gradient(135deg, rgba(255,255,255,0.85), rgba(255,255,255,0.65));
+      border-radius:20px;
+      padding:25px;
+      /* Box-shadow dùng tông xanh nhạt */
+      box-shadow:0 15px 40px rgba(0, 188, 212, 0.3);
+      backdrop-filter: blur(var(--glass-blur));
+      border:1px solid rgba(255,255,255,0.4);
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      text-align:center;
+    }
+
+    /* Ảnh đại diện */
+    .profile-pic-area{
+      width:150px;
+      height:150px;
+      border-radius:50%;
+      overflow:hidden;
+      margin-bottom:20px;
+      /* Border dùng màu điểm nhấn xanh */
+      border:5px solid var(--accent-blue);
+      box-shadow:0 0 0 8px rgba(0, 188, 212, 0.3);
+      
+      /* VỊ TRÍ ẢNH PROFILE (Đoàn Chí Cường) */
+      background-image: url('https://i.pinimg.com/1200x/a7/80/90/a7809097d1a3343c25df745941dd31f5.jpg'); 
+      background-size: cover;
+      background-position: center;
+    }
+
+    .profile-pic-area img {
+        display: none; 
+    }
+
+    .name-title{
+      margin-bottom:20px;
+    }
+
+    .name{
+      font-size:30px;
+      font-weight:700;
+      /* Màu chữ đậm xanh */
+      color:var(--text-dark-blue);
+      margin:0;
+    }
+
+    .title{
+      font-size:16px;
+      font-weight:400;
+      /* Màu chữ nhạt hơn */
+      color:#00838f;
+      margin-top:4px;
+    }
+
+    /* Khu vực thông tin chi tiết */
+    .details{
+      display:grid;
+      grid-template-columns: 1fr;
+      gap:15px;
+      width:100%;
+      max-width:500px;
+      margin-top:10px;
+      text-align:left;
+      margin-bottom: 25px; 
+    }
+
+    .detail-item{
+      display:flex;
+      align-items:flex-start;
+      gap:15px;
+      padding:10px 15px;
+      background:rgba(255,255,255,0.6);
+      border-radius:12px;
+      box-shadow:0 2px 5px rgba(0,0,0,0.05);
+      /* Border dùng màu điểm nhấn xanh */
+      border-left:4px solid var(--accent-blue);
+    }
+
+    .icon{
+      /* Icon dùng màu điểm nhấn xanh */
+      color:var(--accent-blue);
+      font-size:18px;
+      min-width:20px;
+      padding-top:2px;
+    }
+
+    .content-area{
+      flex:1;
+    }
+
+    .label{
+      font-weight:600;
+      /* Màu label (Xanh đất) */
+      color:#4dd0e1;
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:0.5px;
+      margin-bottom:2px;
+    }
+
+    .value{
+      /* Màu chữ đậm xanh */
+      color:var(--text-dark-blue);
+      font-size:15px;
+      font-weight:400;
+      line-height:1.4;
+    }
+    
+    .quote-style{
+      font-style:italic;
+      font-weight:500;
+    }
+    
+    .email-link{
+        /* Màu chữ đậm xanh */
+        color: var(--text-dark-blue);
+        text-decoration: none;
+    }
+
+    @media (min-width: 600px) {
+      .details {
+        grid-template-columns: 1fr 1fr;
+      }
+      .detail-item:last-child {
+        grid-column: 1 / span 2; 
+      }
+    }
+    
+    /* === NÚT QUAY LẠI TRANG CHÍNH === */
+    .back-button {
+      display: inline-block;
+      padding: 10px 25px;
+      /* Background dùng màu điểm nhấn xanh */
+      background-color: var(--accent-blue); 
+      color: var(--text-dark-blue);
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 50px;
+      transition: background-color 0.3s, transform 0.2s;
+      /* Shadow dùng tông xanh nhạt */
+      box-shadow: 0 4px 10px rgba(0, 188, 212, 0.4);
+      margin-top: 10px;
+    }
+
+    .back-button:hover {
+        background-color: #00acc1; /* Xanh đậm hơn khi hover */
+        transform: translateY(-2px);
+    }
+
+    /* === HIỆU ỨNG STICKER BAY BAY === */
+    .sticker{
+      position:absolute;
+      width:70px; 
+      opacity:0.9;
+      animation:fly 12s linear infinite; 
+    }
+
+    /* Tinh chỉnh vị trí sticker */
+    .sticker:nth-child(1){top:10%;left:5%;animation-duration:14s} 
+    .sticker:nth-child(2){bottom:10%;right:5%;animation-duration:11s} 
+    .sticker:nth-child(3){top:50%;left:10%;animation-duration:13s}
+    .sticker:nth-child(4){top:20%;right:15%;animation-duration:12s}
+    .sticker:nth-child(5){bottom:20%;left:15%;animation-duration:15s} 
+
+    @keyframes fly{
+      0%{transform:translateY(0) rotate(0deg)}
+      50%{transform:translateY(-40px) rotate(10deg)} 
+      100%{transform:translateY(0) rotate(0deg)}
+    }
+    /* =================== */
+  </style>
+</head>
+
+<body>
+
+  <img 
+    src='https://i.pinimg.com/1200x/f9/1b/fc/f91bfc1a9425e643a9f369edfe578f18.jpg' 
+    class="background-image-fixed" 
+    alt="Ảnh nền pastel xanh dương"
+  >
+
+  <img src='https://i.pinimg.com/1200x/14/ed/10/14ed10605c9e4e60e9d64bd17a9e12c7.jpg' class="sticker">
+  <img src='https://i.pinimg.com/1200x/ce/26/50/ce26508b4f1f859313cdad9c4d5cb68e.jpg' class="sticker">
+  <img src='https://i.pinimg.com/1200x/4a/c6/cb/4ac6cb0003c852d5bca57ab5953de3c0.jpg' class="sticker">
+  <img src='https://i.pinimg.com/736x/12/1f/4d/121f4dd521772b850526560ebebdd2dd.jpg' class="sticker">
+  <img src='https://i.pinimg.com/736x/24/dd/43/24dd43e701b747c67cab96422a4a611b.jpg' class="sticker">
+  
+  <div class="card">
+    <div class="profile-pic-area">
+    </div>
+
+    <div class="name-title">
+      <h1 class="name">Đoàn Chí Cường</h1>
+      <p class="title">Thành viên nhóm</p>
+    </div>
+
+    <div class="details">
+
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-cake-candles"></i></div>
+        <div class="content-area">
+          <div class="label">Ngày sinh</div>
+          <div class="value">27/08/2008</div>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-heart"></i></div>
+        <div class="content-area">
+          <div class="label">Sở thích</div>
+          <div class="value">Ăn, chơi, ngủ</div>
+        </div>
+      </div>
+
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-music"></i></div>
+        <div class="content-area">
+          <div class="label">Âm nhạc</div>
+          <div class="value">Bài hát: "Viết tiếp câu chuyện hòa bình" - Nguyễn Văn Chung</div>
+        </div>
+      </div>
+      
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-envelope"></i></div>
+        <div class="content-area">
+          <div class="label">Liên hệ</div>
+          <div class="value"><a href="mailto:chicuong278@gmail.com" class="email-link">chicuong278@gmail.com</a></div>
+        </div>
+      </div>
+      
+      <div class="detail-item">
+        <div class="icon"><i class="fa-solid fa-quote-left"></i></div>
+        <div class="content-area">
+          <div class="label">Châm ngôn sống</div>
+          <div class="value quote-style">"What is better than translater? Transnow"</div>
+        </div>
+      </div>
+
+    </div>
+    
+    <a href="#" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i> Quay lại Trang chính
+    </a>
+    
+  </div>
+
+</body>
+</html>
